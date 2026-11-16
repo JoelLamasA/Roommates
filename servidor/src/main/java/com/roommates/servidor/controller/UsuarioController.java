@@ -33,8 +33,8 @@ public class UsuarioController {
     }
     
     @PostMapping
-    public Usuario crear(@RequestBody Usuario U){
-        return repo.save(U);
+    public Usuario crear(@RequestBody Usuario usuario){
+        return repo.save(usuario);
     }
     
 }
