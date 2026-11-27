@@ -9,6 +9,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import com.fasterxml.jackson.annotation.JsonProperty;
 /**
  *
  * @author Joel
@@ -24,7 +25,9 @@ public class Usuario {
     @Column(unique = true)
     private String nombreUsuario;
     
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
+    
     private String numeroTelefono;
     private String rol;
     private boolean activo;
