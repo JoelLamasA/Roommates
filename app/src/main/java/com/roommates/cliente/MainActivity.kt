@@ -11,6 +11,7 @@ import com.roommates.cliente.network.RetrofitCliente
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
+import android.content.Intent
 
 class MainActivity : AppCompatActivity() {
 
@@ -67,6 +68,14 @@ class MainActivity : AppCompatActivity() {
                         ).show()
                     }
                 })
+
+        }
+
+        val btnIrRegistro = findViewById<Button>(R.id.btnIrRegistro)
+        btnIrRegistro.setOnClickListener {
+            etUsuario.text.clear()
+            etPassword.text.clear()
+            startActivity(Intent(this, RegistroActivity::class.java))
 
         }
     }
