@@ -4,6 +4,7 @@
  */
 package com.roommates.servidor.repository;
 import com.roommates.servidor.model.Hogar;
+import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 /**
  *
@@ -13,5 +14,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface HogarRepository extends JpaRepository<Hogar, Long> {
 
-    
+    Optional<Hogar> findByNombreHogar(String nombreHogar);
 }

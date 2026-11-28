@@ -35,12 +35,7 @@ public class UsuarioController {
     public UsuarioController(UsuarioRepository repo){
         this.repo = repo;       
     }
-    /*
-    @GetMapping 
-    public List <Usuario> listar(){
-        return repo.findAll();
-    }
-    */
+
     @PostMapping("/registro")
     public ResponseEntity<?> registrar(@RequestBody RegistroRequest datos){
         
