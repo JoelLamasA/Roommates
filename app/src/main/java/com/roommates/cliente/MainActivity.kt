@@ -12,11 +12,20 @@ import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 import android.content.Intent
+import com.roommates.cliente.util.SessionManager
 
 class MainActivity : AppCompatActivity() {
 
+    private lateinit var sessionManager: SessionManager
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        sessionManager = SessionManager(this)
+        if (sessionManager.sesionActiva()) {
+            irSiguientePantalla(sessionManager.obtenerIdHogar())
+            return
+        }
         setContentView(R.layout.activity_main)
 
         val etUsuario = findViewById<EditText>(R.id.etUsuarioLogin)
@@ -43,11 +52,8 @@ class MainActivity : AppCompatActivity() {
                         val usuarioLogeado = response.body()
 
                         if (response.isSuccessful && usuarioLogeado != null) {
-                            Toast.makeText(
-                                this@MainActivity,
-                                "Login OK -> ID: ${usuarioLogeado.id}",
-                                Toast.LENGTH_LONG
-                            ).show()
+                            sessionManager.guardarUsuario(usuarioLogeado)
+                            irSiguientePantalla(usuarioLogeado.idHogar)
                         } else {
                             val errorMsg =
                                 response.errorBody()?.string() ?: "Error ${response.code()}"
@@ -78,5 +84,12 @@ class MainActivity : AppCompatActivity() {
             startActivity(Intent(this, RegistroActivity::class.java))
 
         }
+    }
+
+    private fun irSiguientePantalla(idHogar: Long?) {
+        val destino = if (idHogar == null) HogarActivity::class.java else HomeActivity::class.java
+        val intent = Intent(this, destino)
+        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        startActivity(intent)
     }
 }

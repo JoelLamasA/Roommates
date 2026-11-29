@@ -1,5 +1,6 @@
 package com.roommates.cliente
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
@@ -8,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.roommates.cliente.model.RegistroRequest
 import com.roommates.cliente.model.Usuario
 import com.roommates.cliente.network.RetrofitCliente
+import com.roommates.cliente.util.SessionManager
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -17,6 +19,7 @@ class RegistroActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_registro)
 
+        val sessionManager = SessionManager(this)
         val etUsuario = findViewById<EditText>(R.id.etUsuarioRegistro)
         val etPassword = findViewById<EditText>(R.id.etPasswordRegistro)
         val etConfirmar = findViewById<EditText>(R.id.etConfirmarPassword)
@@ -46,12 +49,12 @@ class RegistroActivity : AppCompatActivity() {
                         val usuarioCreado = response.body()
 
                         if (response.isSuccessful && usuarioCreado != null) {
-                            Toast.makeText(
-                                this@RegistroActivity, "Registro OK -> ID: ${usuarioCreado.id}",
-                                Toast.LENGTH_LONG
-                            ).show()
-                            finish()
-                        } else {
+                            sessionManager.guardarUsuario(usuarioCreado)
+                            val intent = Intent(this@RegistroActivity, HogarActivity::class.java)
+                            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                            startActivity(intent)
+                        }
+                        else {
                             val errorMsg =
                                 response.errorBody()?.string() ?: "Error ${response.code()}"
                             Toast.makeText(
