@@ -42,10 +42,15 @@ class HomeActivity : AppCompatActivity() {
         tvListaCompaneros = findViewById(R.id.tvListaCompaneros)
         btnRecargar = findViewById(R.id.btnRecargarCompaneros)
         val btnCerrarSesion = findViewById<Button>(R.id.btnCerrarSesionHome)
+        val btnIrTareas = findViewById<Button>(R.id.btnIrTareas)
 
         val nombre = sessionManager.obtenerNombreUsuario() ?: ""
         val rol = sessionManager.obtenerRol() ?: ""
         tvInfoUsuario.text = "Usuario: $nombre ($rol)\nID Hogar: $idHogar"
+
+        btnIrTareas.setOnClickListener {
+            startActivity(Intent(this, TareaActivity::class.java))
+        }
 
         btnRecargar.setOnClickListener {
             cargarCompaneros(idHogar)

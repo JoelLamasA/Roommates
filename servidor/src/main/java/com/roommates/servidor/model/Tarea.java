@@ -3,13 +3,15 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.roommates.servidor.model;
-import jakarta.persistence.Column;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import org.hibernate.annotations.CreationTimestamp;
 
 /**
  *
@@ -27,6 +29,11 @@ public class Tarea {
     
     private String titulo;
     private String descripcion;
+    
+    @CreationTimestamp
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime fechaCreacion;
+    
     private LocalDate fechaLimite;
     private String estado;
     private Long idHogar;
@@ -55,7 +62,15 @@ public class Tarea {
     public void setDescripcion(String descripcion) {
         this.descripcion = descripcion;
     }
+    
+    public LocalDateTime getFechaCreacion() {
+        return fechaCreacion;
+    }
 
+    public void setFechaCreacion(LocalDateTime fechaCreacion) {
+        this.fechaCreacion = fechaCreacion;
+    }
+    
     public LocalDate getFechaLimite() {
         return fechaLimite;
     }
@@ -87,7 +102,5 @@ public class Tarea {
     public void setIdUsuario(Long idUsuario) {
         this.idUsuario = idUsuario;
     }
-    
-    
     
 }

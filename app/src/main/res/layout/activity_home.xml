@@ -32,6 +32,13 @@
         android:textSize="15sp" />
 
     <Button
+        android:id="@+id/btnIrTareas"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:text="Tareas del hogar" />
+
+    <Button
         android:id="@+id/btnRecargarCompaneros"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
