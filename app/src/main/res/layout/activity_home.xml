@@ -39,6 +39,13 @@
         android:text="Tareas del hogar" />
 
     <Button
+        android:id="@+id/btnIrListaCompra"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:text="Lista de la compra" />
+
+    <Button
         android:id="@+id/btnRecargarCompaneros"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

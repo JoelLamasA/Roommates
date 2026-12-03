@@ -1,8 +1,11 @@
 package com.roommates.cliente.network
 
+import com.roommates.cliente.model.ActualizarEstadoCompraRequest
 import com.roommates.cliente.model.ActualizarEstadoTareaRequest
+import com.roommates.cliente.model.CrearListaCompraRequest
 import com.roommates.cliente.model.CrearTareaRequest
 import com.roommates.cliente.model.HogarRequest
+import com.roommates.cliente.model.ListaCompra
 import com.roommates.cliente.model.LoginRequest
 import com.roommates.cliente.model.RegistroRequest
 import com.roommates.cliente.model.Tarea
@@ -47,5 +50,21 @@ interface ApiService {
 
     @DELETE("tareas/{id}")
     fun eliminarTarea(@Path("id") id: Long): Call<ResponseBody>
+
+    @GET("lista_compra/hogar/{idHogar}")
+    fun obtenerListaCompraHogar(@Path("idHogar") idHogar: Long): Call<List<ListaCompra>>
+
+    @POST("lista_compra/crear")
+    fun crearProducto(@Body request: CrearListaCompraRequest): Call<ListaCompra>
+
+    @PUT("lista_compra/{id}")
+    fun actualizarEstadoProducto(
+        @Path("id") id: Long,
+        @Body request: ActualizarEstadoCompraRequest
+    ): Call<ListaCompra>
+
+    @DELETE("lista_compra/{id}")
+    fun eliminarProducto(@Path("id") id: Long): Call<ResponseBody>
+
 
 }

@@ -10,7 +10,8 @@
         android:layout_width="match_parent"
         android:layout_height="48dp"
         android:hint="Título de la tarea"
-        android:inputType="textCapSentences"/>
+        android:inputType="textCapSentences"
+        android:maxLength="100"/>
 
     <EditText
         android:id="@+id/etDescripcionTarea"
@@ -18,6 +19,7 @@
         android:layout_height="wrap_content"
         android:minHeight="48dp"
         android:hint="Descripción (opcional)"
-        android:inputType="textCapSentences|textMultiLine" />
+        android:inputType="textCapSentences|textMultiLine"
+        android:maxLength="250"/>
 
 </LinearLayout>

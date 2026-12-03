@@ -43,6 +43,7 @@ class HomeActivity : AppCompatActivity() {
         btnRecargar = findViewById(R.id.btnRecargarCompaneros)
         val btnCerrarSesion = findViewById<Button>(R.id.btnCerrarSesionHome)
         val btnIrTareas = findViewById<Button>(R.id.btnIrTareas)
+        val btnIrListaCompra = findViewById<Button>(R.id.btnIrListaCompra)
 
         val nombre = sessionManager.obtenerNombreUsuario() ?: ""
         val rol = sessionManager.obtenerRol() ?: ""
@@ -50,6 +51,10 @@ class HomeActivity : AppCompatActivity() {
 
         btnIrTareas.setOnClickListener {
             startActivity(Intent(this, TareaActivity::class.java))
+        }
+
+        btnIrListaCompra.setOnClickListener {
+            startActivity(Intent(this, ListaCompraActivity::class.java))
         }
 
         btnRecargar.setOnClickListener {
