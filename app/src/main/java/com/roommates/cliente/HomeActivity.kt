@@ -47,7 +47,8 @@ class HomeActivity : AppCompatActivity() {
 
         val nombre = sessionManager.obtenerNombreUsuario() ?: ""
         val rol = sessionManager.obtenerRol() ?: ""
-        tvInfoUsuario.text = "Usuario: $nombre ($rol)\nID Hogar: $idHogar"
+        val nombreHogar = sessionManager.obtenerNombreHogar() ?: ""
+        tvInfoUsuario.text = "Usuario: $nombre ($rol)\nHogar: $nombreHogar"
 
         btnIrTareas.setOnClickListener {
             startActivity(Intent(this, TareaActivity::class.java))

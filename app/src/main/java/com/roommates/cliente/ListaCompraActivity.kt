@@ -28,6 +28,7 @@ class ListaCompraActivity : AppCompatActivity() {
     private lateinit var rvListaCompra: RecyclerView
     private lateinit var tvSinProductos: TextView
     private lateinit var adapter: ListaCompraAdapter
+    private lateinit var btnRecargar: Button
     private var idHogar: Long = -1L
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -62,6 +63,10 @@ class ListaCompraActivity : AppCompatActivity() {
 
         val btnNuevoProducto = findViewById<Button>(R.id.btnNuevoProducto)
         val btnVolverHome = findViewById<Button>(R.id.btnVolverHome)
+        btnRecargar = findViewById(R.id.btnRecargarProductos)
+        btnRecargar.setOnClickListener {
+            cargarProductos()
+        }
 
         btnNuevoProducto.setOnClickListener {
             mostrarDialogoNuevoProducto()
@@ -75,8 +80,12 @@ class ListaCompraActivity : AppCompatActivity() {
     }
 
     private fun cargarProductos() {
+        btnRecargar.isEnabled = false
+
         RetrofitCliente.api.obtenerListaCompraHogar(idHogar).enqueue(object : Callback<List<ListaCompra>> {
             override fun onResponse(call: Call<List<ListaCompra>>, response: Response<List<ListaCompra>>) {
+                btnRecargar.isEnabled = true
+
                 if (response.isSuccessful) {
                     val lista = response.body() ?: emptyList()
                     adapter.actualizarLista(lista)
@@ -94,6 +103,7 @@ class ListaCompraActivity : AppCompatActivity() {
             }
 
             override fun onFailure(call: Call<List<ListaCompra>>, t: Throwable) {
+                btnRecargar.isEnabled = true
                 Toast.makeText(this@ListaCompraActivity, "Fallo de red: ${t.message}", Toast.LENGTH_LONG)
                     .show()
             }

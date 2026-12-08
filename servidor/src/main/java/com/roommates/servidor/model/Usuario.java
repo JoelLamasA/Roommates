@@ -9,7 +9,9 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 import com.fasterxml.jackson.annotation.JsonProperty;
+
 /**
  *
  * @author Joel
@@ -32,6 +34,9 @@ public class Usuario {
     private String rol;
     private boolean activo;
     private Long idHogar;
+    
+    @Transient
+    private String nombreHogar;
 
     public Long getId() {
         return id;
@@ -89,5 +94,11 @@ public class Usuario {
         this.idHogar = idHogar;
     }
     
-    
+    public String getNombreHogar() {
+        return nombreHogar;
+    }
+
+    public void setNombreHogar(String nombreHogar) {
+        this.nombreHogar = nombreHogar;
+    }
 }

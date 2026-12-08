@@ -4,6 +4,7 @@
  */
 package com.roommates.servidor.controller;
 
+import com.roommates.servidor.repository.HogarRepository;
 import com.roommates.servidor.model.Usuario;
 import com.roommates.servidor.repository.UsuarioRepository;
 import com.roommates.servidor.dto.LoginRequest;
@@ -31,9 +32,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class UsuarioController {
     
     private final UsuarioRepository repo;
+    private final HogarRepository hogarRepo;
    
-    public UsuarioController(UsuarioRepository repo){
-        this.repo = repo;       
+    public UsuarioController(UsuarioRepository repo, HogarRepository hogarRepo){
+        this.repo = repo;  
+        this.hogarRepo = hogarRepo;
     }
 
     @PostMapping("/registro")
@@ -93,7 +96,9 @@ public class UsuarioController {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Usuario o contraseña incorrectos");
             
         }
-        
+        if (usuarioEncontrado.getIdHogar() != null) {
+            hogarRepo.findById(usuarioEncontrado.getIdHogar()).ifPresent(hogar -> usuarioEncontrado.setNombreHogar(hogar.getNombreHogar()));
+        }
         return ResponseEntity.ok(usuarioEncontrado);
         
     }

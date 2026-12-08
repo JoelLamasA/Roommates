@@ -28,6 +28,8 @@ class TareaActivity : AppCompatActivity() {
     private lateinit var rvTareas: RecyclerView
     private lateinit var tvSinTareas: TextView
     private lateinit var adapter: TareaAdapter
+
+    private lateinit var btnRecargar: Button
     private var idHogar: Long = -1L
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -62,9 +64,14 @@ class TareaActivity : AppCompatActivity() {
 
         val btnNuevaTarea = findViewById<Button>(R.id.btnNuevaTarea)
         val btnVolverHome = findViewById<Button>(R.id.btnVolverHome)
+        btnRecargar = findViewById(R.id.btnRecargarTareas)
 
         btnNuevaTarea.setOnClickListener {
             mostrarDialogoNuevaTarea()
+        }
+
+        btnRecargar.setOnClickListener {
+            cargarTareas()
         }
 
         btnVolverHome.setOnClickListener {
@@ -75,8 +82,11 @@ class TareaActivity : AppCompatActivity() {
     }
 
     private fun cargarTareas() {
+        btnRecargar.isEnabled = false
         RetrofitCliente.api.obtenerTareasHogar(idHogar).enqueue(object : Callback<List<Tarea>> {
             override fun onResponse(call: Call<List<Tarea>>, response: Response<List<Tarea>>) {
+                btnRecargar.isEnabled = true
+
                 if (response.isSuccessful) {
                     val lista = response.body() ?: emptyList()
                     adapter.actualizarLista(lista)
@@ -94,6 +104,7 @@ class TareaActivity : AppCompatActivity() {
             }
 
             override fun onFailure(call: Call<List<Tarea>>, t: Throwable) {
+                btnRecargar.isEnabled = true
                 Toast.makeText(this@TareaActivity, "Fallo de red: ${t.message}", Toast.LENGTH_LONG)
                     .show()
             }

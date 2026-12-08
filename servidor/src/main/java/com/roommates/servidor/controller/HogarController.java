@@ -58,6 +58,8 @@ public class HogarController {
             Usuario usuario = validacion.usuario();
             usuario.setIdHogar(hogarGuardado.getId());
             usuario.setRol("ADMIN");
+            usuario.setNombreHogar(hogarGuardado.getNombreHogar());
+            
        
             return ResponseEntity.ok(usuarioRepo.save(usuario));
        
@@ -82,7 +84,8 @@ public class HogarController {
            
            usuario.setIdHogar(hogar.getId());
            usuario.setRol("USER");
-                      
+           usuario.setNombreHogar(hogar.getNombreHogar());
+           
            return ResponseEntity.ok(usuarioRepo.save(usuario));   
 
     }

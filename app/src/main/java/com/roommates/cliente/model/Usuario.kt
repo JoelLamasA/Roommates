@@ -6,6 +6,6 @@ data class Usuario(
     val nombreUsuario: String,
     val activo: Boolean,
     val rol: String,
-    val idHogar: Long?
-
+    val idHogar: Long?,
+    val nombreHogar: String?
 )

@@ -39,6 +39,13 @@
         android:text="Nueva tarea" />
 
     <Button
+        android:id="@+id/btnRecargarTareas"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:text="Actualizar tareas" />
+
+    <Button
         android:id="@+id/btnVolverHome"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

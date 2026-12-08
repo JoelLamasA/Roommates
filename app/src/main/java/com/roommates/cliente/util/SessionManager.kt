@@ -16,9 +16,11 @@ class SessionManager(context: Context) {
 
             if (usuario.idHogar != null) {
                 putLong("idHogar", usuario.idHogar)
+                putString("nombreHogar", usuario.nombreHogar)
             }
             else {
                 remove("idHogar")
+                remove("nombreHogar")
             }
             apply()
         }
@@ -35,6 +37,8 @@ class SessionManager(context: Context) {
         val id = prefs.getLong("idHogar", -1L)
         return if (id == -1L) null else id
     }
+
+    fun obtenerNombreHogar(): String? = prefs.getString("nombreHogar", null)
 
     fun sesionActiva(): Boolean = obtenerIdUsuario() != -1L
 
